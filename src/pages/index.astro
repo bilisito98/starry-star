@@ -14,7 +14,7 @@ import TableUsers from "../components/tableUsers";
         const token = await auth.currentUser?.getIdToken(true);
         const user = {
           avatar: "https://avatars.githubusercontent.com/u/141779507?v=4",
-          name: "Alejandro velez gomez",
+          name: "Alejandro Vélez Gómez",
           age: 22,
           email: "alejopsornal@gmail.com",
           gender: "M",
@@ -28,20 +28,32 @@ import TableUsers from "../components/tableUsers";
       }
     }
 
-  
     document.addEventListener("DOMContentLoaded", () => {
       const button = document.getElementById("button-create-user");
       button?.addEventListener("click", insertNewUser);
     });
   </script>
 
-  <div class="w-full p-2 border border-gray-200 rounded-lg flex flex-col">
-    <button
-      id="button-create-user"
-      class="text-lg text-gray-700 font-bold border-gray-200 rounded-lg p-2 bg-gray-200 place-items-end place-self-end cursor-pointer"
-      >Nuevo usuario</button
-    >
-  </div>
+  <main class="min-h-screen bg-gradient-to-b from-gray-900 to-black text-white flex flex-col items-center p-6">
+    <h1 class="text-4xl font-extrabold mb-6 tracking-wide text-cyan-400">
+      Panel de Gestión de Usuarios
+    </h1>
+    <p class="text-gray-300 mb-8 max-w-2xl text-center">
+      Administra, crea y visualiza usuarios registrados en la base de datos. Este panel utiliza <strong>Firebase</strong> para autenticación y <strong>Astro</strong> como framework web moderno.
+    </p>
 
-  <TableUsers client:load />
+    <div class="w-full max-w-5xl flex justify-end mb-6">
+      <button
+        id="button-create-user"
+        class="bg-cyan-600 hover:bg-cyan-500 px-6 py-3 rounded-lg text-lg font-semibold text-white transition-transform transform hover:scale-105 shadow-md"
+      >
+        + Crear nuevo usuario
+      </button>
+    </div>
+
+    <div class="w-full max-w-5xl bg-gray-800/60 backdrop-blur-md border border-gray-700 rounded-xl p-6 shadow-xl">
+      <TableUsers client:load />
+    </div>
+  </main>
 </Layout>
+

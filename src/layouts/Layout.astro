@@ -1,29 +1,69 @@
+---
+const { title = "Starry Star" } = Astro.props;
+---
+
 <!doctype html>
-<html lang="en">
+<html lang="es">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <meta name="generator" content={Astro.generator} />
-    <title>Astro Basics</title>
+    <title>{title}</title>
   </head>
-  <body class="">
-    <nav class="w-full h-fit p-2 border-b border-gray-200">
-      <ul class="flex gap-5 items-center justify-end">
-        <li><a href="/login">Login</a></li>
-        <li><a href="/profile">Profile</a></li>
-        <li><a href="/logout">logout</a></li>
-      </ul>
-    </nav>
-    <slot />
+
+  <body class="bg-gradient-to-br from-gray-950 via-black to-gray-900 text-gray-100 font-sans">
+    <!-- 🔹 Navbar superior -->
+    <header class="w-full h-16 border-b border-gray-800 bg-gray-900/60 backdrop-blur-md shadow-lg flex items-center justify-between px-6 fixed top-0 left-0 z-50">
+      <div class="flex items-center gap-3">
+        <img src="/favicon.svg" alt="Logo" class="w-8 h-8" />
+        <h1 class="text-xl font-extrabold text-cyan-400 tracking-wider">
+          Starry Star
+        </h1>
+      </div>
+
+      <nav class="flex gap-6 text-sm font-semibold">
+        <a href="/" class="hover:text-cyan-400 transition-colors">Inicio</a>
+        <a href="/login" class="hover:text-cyan-400 transition-colors">Login</a>
+        <a href="/profile" class="hover:text-cyan-400 transition-colors">Perfil</a>
+        <a href="/logout" class="hover:text-cyan-400 transition-colors">Salir</a>
+      </nav>
+    </header>
+
+    <!-- 🔹 Contenedor principal -->
+    <div class="flex min-h-screen pt-16">
+      <!-- 🔸 Sidebar lateral -->
+      <aside class="hidden md:flex flex-col w-60 bg-gray-900/80 border-r border-gray-800 backdrop-blur-md shadow-xl p-4 space-y-6">
+        <div class="text-gray-400 text-xs uppercase tracking-wider">Panel</div>
+        <nav class="flex flex-col gap-4">
+          <a href="/" class="flex items-center gap-3 p-2 rounded-lg hover:bg-gray-800 hover:text-cyan-400 transition">
+            <span>🏠</span> <span>Dashboard</span>
+          </a>
+          <a href="/users" class="flex items-center gap-3 p-2 rounded-lg hover:bg-gray-800 hover:text-cyan-400 transition">
+            <span>👥</span> <span>Usuarios</span>
+          </a>
+          <a href="/analytics" class="flex items-center gap-3 p-2 rounded-lg hover:bg-gray-800 hover:text-cyan-400 transition">
+            <span>📊</span> <span>Estadísticas</span>
+          </a>
+          <a href="/settings" class="flex items-center gap-3 p-2 rounded-lg hover:bg-gray-800 hover:text-cyan-400 transition">
+            <span>⚙️</span> <span>Configuración</span>
+          </a>
+        </nav>
+
+        <div class="mt-auto border-t border-gray-800 pt-4">
+          <p class="text-xs text-gray-500">Versión 1.0.0</p>
+        </div>
+      </aside>
+
+      <!-- 🔸 Contenido dinámico -->
+      <main class="flex-1 p-6 md:p-10 overflow-y-auto">
+        <slot />
+      </main>
+    </div>
+
+    <!-- 🔹 Footer -->
+    <footer class="w-full border-t border-gray-800 text-center text-gray-500 py-4 text-sm bg-gray-900/60 backdrop-blur-md">
+      © 2025 Starry Star — Desarrollado por William Vargas Niño
+    </footer>
   </body>
 </html>
 
-<style>
-  html,
-  body {
-    margin: 0;
-    width: 100%;
-    height: 100%;
-  }
-</style>
